@@ -6,7 +6,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Interfaces\IServices\" />
     <Folder Include="ViewModels\" />
   </ItemGroup>
 
