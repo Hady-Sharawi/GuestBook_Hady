@@ -14,7 +14,8 @@ namespace GB.Core.Models
 
         #region TableRelations
         public Account Account { get; set; }
-        public virtual ICollection<Message> Messages { get; set; }
+        public virtual ICollection<Message> MessagesSent { get; set; }
+        public virtual ICollection<Message> MessagesRecieved { get; set; }
         #endregion
     }
 }

@@ -24,10 +24,6 @@ namespace GB.Infrastructure.Configuration.ApplicationUserConfiguration
             builder.Property<bool>(x => x.IsDeleted)
                   .HasDefaultValue(false);
 
-            // relation with messages table
-            // each user has many messages
-            builder.HasMany(x => x.Messages);
-
             //Realtion with Account table
             // each user has one account
             builder.HasOne(x => x.Account)

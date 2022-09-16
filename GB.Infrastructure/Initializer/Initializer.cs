@@ -37,7 +37,7 @@ namespace GB.Infrastructure.Initializer
                     ApplicationUserId = 1,
                 });
 
-            // create 3 roles one for super admin, one for normal admin and one for normal user
+            // create 2 roles one for super admin and one for normal user
             
             // *** this role guid is reserved for super admin only
             string roleGuid = Guid.NewGuid().ToString();

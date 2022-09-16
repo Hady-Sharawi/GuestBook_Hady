@@ -22,15 +22,21 @@ namespace GB.Infrastructure.Configuration.MessageConfiguration
                   .HasColumnType("nvarchar(255)");
 
             // One-Many Relationship with ApplicationUser
-            // One ApplicationUser with Many Messages
-            // every message is linked to only one ApplicationUser using foreign Key
-            builder.HasOne(x => x.Sender)
-                .WithMany(z => z.Messages)
-                .HasForeignKey(x => x.SenderId);
+            // One ApplicationUser with Many Messages send and recieved
+            // every message sent or recieved is linked to only one ApplicationUser using foreign Key
 
-            builder.HasOne(x => x.Reciever)
-                .WithMany(z => z.Messages)
-                .HasForeignKey(x => x.RecieverId);
+            builder.HasOne(m => m.Sender)
+            .WithMany(u => u.MessagesSent)
+            .HasForeignKey(x=>x.SenderId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+
+            builder.HasOne(m => m.Reciever)
+            .WithMany(u => u.MessagesRecieved)
+            .HasForeignKey(x => x.RecieverId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+
         }
     }
 }
