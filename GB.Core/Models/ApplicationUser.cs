@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace GB.Core.Domain
+namespace GB.Core.Models
 {
     public class ApplicationUser
     {
         public int Id { get; set; }
         public string FullName { get; set; }
         public DateTime DateAdded { get; set; }
-        public bool IsDeleted{ get; set; }
+        public bool IsDeleted { get; set; }
+        public bool IsBlocked { get; set; }
 
         #region TableRelations
         public virtual ICollection<Message> Messages { get; set; }

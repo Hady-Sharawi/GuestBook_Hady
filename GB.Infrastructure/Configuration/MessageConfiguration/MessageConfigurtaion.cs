@@ -1,4 +1,4 @@
-﻿using GB.Core.Domain;
+﻿using GB.Core.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -24,9 +24,13 @@ namespace GB.Infrastructure.Configuration.MessageConfiguration
             // One-Many Relationship with ApplicationUser
             // One ApplicationUser with Many Messages
             // every message is linked to only one ApplicationUser using foreign Key
-            builder.HasOne(x => x.ApplicationUser)
+            builder.HasOne(x => x.Sender)
                 .WithMany(z => z.Messages)
-                .HasForeignKey(x => x.ApplicationUserId);
+                .HasForeignKey(x => x.SenderId);
+
+            builder.HasOne(x => x.Reciever)
+                .WithMany(z => z.Messages)
+                .HasForeignKey(x => x.RecieverId);
         }
     }
 }

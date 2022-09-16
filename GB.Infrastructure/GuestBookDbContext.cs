@@ -1,9 +1,9 @@
-﻿using GB.Core.Domain;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using GB.Infrastructure;
 using GB.Infrastructure.Configuration.ApplicationUserConfiguration;
 using GB.Infrastructure.Initializer;
 using GB.Infrastructure.Configuration.MessageConfiguration;
+using GB.Core.Models;
 
 namespace GB.Infrastructure
 {

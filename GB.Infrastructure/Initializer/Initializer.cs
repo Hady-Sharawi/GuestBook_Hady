@@ -1,4 +1,4 @@
-﻿using GB.Core.Domain;
+﻿using GB.Core.Models;
 using GB.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

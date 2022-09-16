@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Implementation\" />
+    <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>

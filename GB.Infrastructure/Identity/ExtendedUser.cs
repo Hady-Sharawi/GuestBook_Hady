@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using GB.Core.Domain;
+using GB.Core.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace GB.Infrastructure.Identity

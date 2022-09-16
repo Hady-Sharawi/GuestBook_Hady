@@ -1,4 +1,4 @@
-﻿using GB.Core.Domain;
+﻿using GB.Core.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
