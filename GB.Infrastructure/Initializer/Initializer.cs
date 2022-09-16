@@ -44,7 +44,6 @@ namespace GB.Infrastructure.Initializer
             // ***
             modelBuilder.Entity<IdentityRole>().HasData(
                 new IdentityRole { Id = roleGuid, Name = "SuperAdmin", NormalizedName = "SUPERADMIN" },
-                new IdentityRole { Id = Guid.NewGuid().ToString(), Name = "Admin", NormalizedName = "ADMIN" },
                 new IdentityRole { Id = Guid.NewGuid().ToString(), Name = "GuestBookUser", NormalizedName = "GUESTBOOKUSER" }
             );
 

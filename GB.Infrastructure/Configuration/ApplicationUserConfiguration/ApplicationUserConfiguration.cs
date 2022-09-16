@@ -27,6 +27,12 @@ namespace GB.Infrastructure.Configuration.ApplicationUserConfiguration
             // relation with messages table
             // each user has many messages
             builder.HasMany(x => x.Messages);
+
+            //Realtion with Account table
+            // each user has one account
+            builder.HasOne(x => x.Account)
+                .WithOne(x => x.ApplicationUser)
+                .HasForeignKey<Account>(x => x.ApplicationUserId);
         }
     }
 }

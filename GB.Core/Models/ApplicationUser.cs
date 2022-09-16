@@ -13,6 +13,7 @@ namespace GB.Core.Models
         public bool IsBlocked { get; set; }
 
         #region TableRelations
+        public Account Account { get; set; }
         public virtual ICollection<Message> Messages { get; set; }
         #endregion
     }
