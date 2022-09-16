@@ -1,8 +1,12 @@
-﻿using GB.Infrastructure;
+﻿using GB.Core.Interfaces.ICommon;
+using GB.Infrastructure.Common;
+using GB.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using GB.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 
 namespace GB.API
 {
@@ -18,7 +22,13 @@ namespace GB.API
         public void RegisterServices(IServiceCollection services)
         {
             services.AddDbContext<GuestBookDbContext>(options =>
-        options.UseSqlServer(Configuration.GetConnectionString("GuestBook_DB_Conn")));
+                    options.UseSqlServer(Configuration.GetConnectionString("GuestBook_DB_Conn")));
+
+            services.AddIdentity<ExtendedUser, IdentityRole>()
+                .AddEntityFrameworkStores<GuestBookDbContext>();
+
+            services.AddTransient<IUnitOfWork, UnitOfWork>();
+
             services.AddRazorPages();
 
             services.AddAuthentication(options => {
