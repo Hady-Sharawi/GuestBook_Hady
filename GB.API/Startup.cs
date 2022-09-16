@@ -1,4 +1,7 @@
-﻿namespace GB.API
+﻿using GB.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+
+namespace GB.API
 {
     public class Startup
     {
@@ -11,6 +14,8 @@
 
         public void RegisterServices(IServiceCollection services)
         {
+            services.AddDbContext<GuestBookDbContext>(options =>
+        options.UseSqlServer(Configuration.GetConnectionString("GuestBook_DB_Conn")));
             services.AddRazorPages();
         }
 
