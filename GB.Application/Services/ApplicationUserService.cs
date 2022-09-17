@@ -71,7 +71,7 @@ namespace GB.Application.Services
         {
             try
             {
-                var users = await _unitOfWork.ApplicationUsers.GetAll();
+                var users = await _unitOfWork.ApplicationUsers.GetAllAsync();
                 return users;
             }
             catch (Exception e)

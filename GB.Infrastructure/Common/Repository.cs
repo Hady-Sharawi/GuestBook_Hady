@@ -35,19 +35,19 @@ namespace GB.Infrastructure.Common
             return await _dbSet.Where(predicate).FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<T>> GetAll()
+        public async Task<IEnumerable<T>> GetAllAsync()
         {
             return await _dbSet.ToListAsync();
         }
-        public async Task<IEnumerable<T>> GetAll(int skip, int take)
+        public async Task<IEnumerable<T>> GetAllAsync(int skip, int take)
         {
             return await _dbSet.Skip(skip).Take(take).ToListAsync();
         }
-        public async Task<IEnumerable<T>> GetAll(Expression<Func<T, bool>> match, int skip, int take)
+        public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>> match, int skip, int take)
         {
             return await _dbSet.Where(match).Skip(skip).Take(take).ToListAsync();
         }
-        public async Task<IEnumerable<T>> GetAll(Expression<Func<T, bool>> match)
+        public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>> match)
         {
             return await _dbSet.Where(match).ToListAsync();
         }

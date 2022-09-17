@@ -75,7 +75,7 @@ namespace GB.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            DateAdded = new DateTime(2022, 9, 16, 18, 17, 3, 428, DateTimeKind.Local).AddTicks(9513),
+                            DateAdded = new DateTime(2022, 9, 17, 8, 43, 59, 444, DateTimeKind.Local).AddTicks(1673),
                             FullName = "SuperAdmin",
                             IsBlocked = false,
                             IsDeleted = false
@@ -96,7 +96,13 @@ namespace GB.Infrastructure.Migrations
                     b.Property<bool>("IsArchived")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsSeen")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSent")
                         .HasColumnType("bit");
 
                     b.Property<string>("MessageString")
@@ -190,17 +196,17 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "11bdd88d-4165-480b-8149-c615a1d02e1d",
+                            Id = "b9cea7cd-d72e-4ed3-b7b3-7faadd05f30b",
                             AccessFailedCount = 0,
                             ApplicationUserId = 1,
-                            ConcurrencyStamp = "9096a4fd-9dbb-4db2-bef3-11e4a475a93a",
+                            ConcurrencyStamp = "4169ba58-5033-470e-902f-092b60255eb0",
                             Email = "superadmin@guestbook.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
                             NormalizedUserName = "SUPERADMIN",
-                            PasswordHash = "AQAAAAEAACcQAAAAEGJMKEjALkUtuTNC/Jkv+hLds2Tam5i5O56fsZ4iqnIN9qYrhKZHRSw6f3Sw/H5aZw==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEEVjffH2i74Uy1EMnpWxP+5LKTLHCwyuXj1CFFRFJRf6MHpVLI9bXTmjLJd8oLsikg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "e9b26b77-fd3a-4bb3-9b58-75835d4a643c",
+                            SecurityStamp = "8bbd7638-9a7d-41e7-a253-9dea262c7284",
                             TwoFactorEnabled = false,
                             UserName = "SuperAdmin"
                         });
@@ -235,15 +241,15 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "e07a05f3-9d27-4752-9fad-26619127e2e5",
-                            ConcurrencyStamp = "e85f5c99-e770-4daf-be00-c05fe8aba802",
+                            Id = "02ea0dd5-7ab2-4117-8d6a-3767f2fdf8ed",
+                            ConcurrencyStamp = "ecd10d3c-4af6-4c86-a160-b0be8fb7ea4f",
                             Name = "SuperAdmin",
                             NormalizedName = "SUPERADMIN"
                         },
                         new
                         {
-                            Id = "50bab5ae-5900-4fd6-a0e4-a37e5d708041",
-                            ConcurrencyStamp = "4782ff9f-0664-4d63-bd0c-531c8d7fa0da",
+                            Id = "8e4162ec-1610-478e-896a-6d52d7568555",
+                            ConcurrencyStamp = "532f9fa6-aa94-46b6-8204-07c8020a769b",
                             Name = "GuestBookUser",
                             NormalizedName = "GUESTBOOKUSER"
                         });
@@ -338,8 +344,8 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "11bdd88d-4165-480b-8149-c615a1d02e1d",
-                            RoleId = "e07a05f3-9d27-4752-9fad-26619127e2e5"
+                            UserId = "b9cea7cd-d72e-4ed3-b7b3-7faadd05f30b",
+                            RoleId = "02ea0dd5-7ab2-4117-8d6a-3767f2fdf8ed"
                         });
                 });
 

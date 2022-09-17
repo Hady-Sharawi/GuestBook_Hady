@@ -8,14 +8,15 @@ namespace GB.Core.Interfaces.IServices
 {
     public interface IMessageService
     {
-        Task<List<Message>> GetMessagesAsync();
-        Task<List<Message>> GetMessagesSentAsync();
-        Task<List<Message>> GetArchivedMessagesAsync();
-        Task<List<Message>> GetUnSeenMessagesAsync();
-        Task<List<Message>> GetMessagesByWordAsync();
-        Task<Message> GetLatestMessageAsync();
+        Task<IEnumerable<Message>> GetMessagesAsync(int recieverId);
+        Task<IEnumerable<Message>> GetMessagesPaginatedAsync(int recieverId, int skip, int take);
+        List<Message> GetMessagesSent(int recieverId);
+        Task<IEnumerable<Message>> GetArchivedMessagesAsync(int recieverId);
+        List<Message> GetUnSeenMessages(int recieverId);
+        List<Message> GetMessagesByWord(int recieverId, string word);
+        Message GetLatestMessage(int recieverId);
         Task<bool> AddMessageAsync(Message message);
-        Task<bool> DeleteMessageAsync(Message message);
+        Task<bool> DeleteMessageAsync(int id);
         Task<bool> UpdateMessageAsync(Message message);
     }
 }

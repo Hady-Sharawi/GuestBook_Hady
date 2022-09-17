@@ -11,10 +11,10 @@ namespace GB.Core.Interfaces.ICommon
     {
         Task Add(T entity);
         Task<T> Get(Expression<Func<T, bool>> predicate);
-        Task<IEnumerable<T>> GetAll();
-        Task<IEnumerable<T>> GetAll(int skip, int take);
-        Task<IEnumerable<T>> GetAll(Expression<Func<T, bool>> match, int skip, int take);
-        Task<IEnumerable<T>> GetAll(Expression<Func<T, bool>> match);
+        Task<IEnumerable<T>> GetAllAsync();
+        Task<IEnumerable<T>> GetAllAsync(int skip, int take);
+        Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>> match, int skip, int take);
+        Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>> match);
         public IQueryable<T> GetAllQueryable();
         public IQueryable<T> GetAllInclude<R>(Expression<Func<T, R>> predicateInclude);
         Task<T> GetById(int id);

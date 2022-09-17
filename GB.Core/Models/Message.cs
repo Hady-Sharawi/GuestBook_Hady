@@ -10,6 +10,8 @@ namespace GB.Core.Models
         public string MessageString { get; set; }
         public bool IsSeen { get; set; }
         public bool IsArchived { get; set; }
+        public bool IsDeleted { get; set; }
+        public bool IsSent { get; set; }
         public DateTime DateAdded { get; set; }
 
         #region TableRelations

@@ -3,6 +3,7 @@ using GB.Core.Interfaces.IServices;
 using GB.Core.Models;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,49 +16,151 @@ namespace GB.Application.Services
         {
             _unitOfWork = unitOfWork;
         }
-        public Task<bool> AddMessageAsync(Message message)
+        public async Task<bool> AddMessageAsync(Message message)
         {
-            throw new NotImplementedException();
+            try
+            {
+                await _unitOfWork.Messages.Add(message);
+                return true;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
         }
 
-        public Task<bool> DeleteMessageAsync(Message message)
+        public async Task<bool> DeleteMessageAsync(int id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var message = await _unitOfWork.Messages.GetById(id);
+                message.IsDeleted = true;
+                _unitOfWork.Messages.Update(message);
+                return true;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
         }
 
-        public Task<List<Message>> GetArchivedMessagesAsync()
+        public async Task<IEnumerable<Message>> GetArchivedMessagesAsync(int recieverId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var messages = await _unitOfWork.Messages.GetAllAsync(x=>x.IsArchived == true);
+                return messages;
+            }
+            catch (Exception e)
+            {
+                IEnumerable<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
         }
 
-        public Task<Message> GetLatestMessageAsync()
+        public Message GetLatestMessage(int recieverId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var message = _unitOfWork.Messages.GetAllQueryable()
+                    .Where(x => x.RecieverId == recieverId)
+                    .OrderByDescending(x=>x.DateAdded)
+                    .FirstOrDefault();
+                return message;
+            }
+            catch (Exception e)
+            {
+                Message emptyMessage = new Message();
+                return emptyMessage;
+            }
         }
 
-        public Task<List<Message>> GetMessagesAsync()
+        public async Task<IEnumerable<Message>> GetMessagesAsync(int recieverId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var messages = await _unitOfWork.Messages.GetAllAsync(x=>x.RecieverId == recieverId);
+                return messages;
+            }
+            catch (Exception e)
+            {
+                IEnumerable<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
+        }
+        public async Task<IEnumerable<Message>> GetMessagesPaginatedAsync(int recieverId, int skip, int take)
+        {
+            try
+            {
+                var messages = await _unitOfWork.Messages.GetAllAsync(x=>x.RecieverId == recieverId, skip, take);
+                return messages;
+            }
+            catch (Exception e)
+            {
+                IEnumerable<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
         }
 
-        public Task<List<Message>> GetMessagesByWordAsync()
+        public List<Message> GetMessagesByWord(int recieverId, string word)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var messages = _unitOfWork.Messages.GetAllQueryable()
+                    .Where(x => x.RecieverId == recieverId)
+                    .Where(x=>x.MessageString.Contains(word)).ToList();
+                return messages;
+            }
+            catch (Exception e)
+            {
+                List<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
         }
 
-        public Task<List<Message>> GetMessagesSentAsync()
+        public List<Message> GetMessagesSent(int recieverId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var messages = _unitOfWork.Messages.GetAllQueryable()
+                    .Where(x => x.RecieverId == recieverId)
+                    .Where(x => x.IsSent==true).ToList();
+                return messages;
+            }
+            catch (Exception e)
+            {
+                List<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
         }
 
-        public Task<List<Message>> GetUnSeenMessagesAsync()
+        public List<Message> GetUnSeenMessages(int recieverId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var messages = _unitOfWork.Messages.GetAllQueryable()
+                    .Where(x => x.RecieverId == recieverId)
+                    .Where(x => x.IsSeen == false).ToList();
+                return messages;
+            }
+            catch (Exception e)
+            {
+                List<Message> emptyMessages = new List<Message>();
+                return emptyMessages;
+            }
         }
 
         public Task<bool> UpdateMessageAsync(Message message)
         {
-            throw new NotImplementedException();
+            try
+            {
+                _unitOfWork.Messages.Update(message);
+                return Task.FromResult(true);
+            }
+            catch (Exception e)
+            {
+                return Task.FromResult(false);
+            }
         }
     }
 }
