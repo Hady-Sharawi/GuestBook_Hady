@@ -59,6 +59,9 @@ namespace GB.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<bool>("IsBanned")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsBlocked")
                         .HasColumnType("bit");
 
@@ -75,8 +78,9 @@ namespace GB.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            DateAdded = new DateTime(2022, 9, 17, 8, 43, 59, 444, DateTimeKind.Local).AddTicks(1673),
+                            DateAdded = new DateTime(2022, 9, 17, 9, 10, 18, 660, DateTimeKind.Local).AddTicks(7990),
                             FullName = "SuperAdmin",
+                            IsBanned = false,
                             IsBlocked = false,
                             IsDeleted = false
                         });
@@ -196,17 +200,17 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "b9cea7cd-d72e-4ed3-b7b3-7faadd05f30b",
+                            Id = "2816141a-d075-486b-b82d-7002d275a03b",
                             AccessFailedCount = 0,
                             ApplicationUserId = 1,
-                            ConcurrencyStamp = "4169ba58-5033-470e-902f-092b60255eb0",
+                            ConcurrencyStamp = "9bc71cf1-946c-45ac-99bb-d6bca995ef3f",
                             Email = "superadmin@guestbook.com",
                             EmailConfirmed = false,
                             LockoutEnabled = false,
                             NormalizedUserName = "SUPERADMIN",
-                            PasswordHash = "AQAAAAEAACcQAAAAEEVjffH2i74Uy1EMnpWxP+5LKTLHCwyuXj1CFFRFJRf6MHpVLI9bXTmjLJd8oLsikg==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEBKRf251yde1euwNFn/lA7IJwR8g/F+/ixqZphOBIsJ3odeyjqmK5dR6mPAZe5xDVA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "8bbd7638-9a7d-41e7-a253-9dea262c7284",
+                            SecurityStamp = "00c09821-811d-4404-a2e0-669eb357f502",
                             TwoFactorEnabled = false,
                             UserName = "SuperAdmin"
                         });
@@ -241,15 +245,15 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "02ea0dd5-7ab2-4117-8d6a-3767f2fdf8ed",
-                            ConcurrencyStamp = "ecd10d3c-4af6-4c86-a160-b0be8fb7ea4f",
+                            Id = "0d45fe11-1e9a-409b-8021-4974a8b1689d",
+                            ConcurrencyStamp = "8460746a-4707-4290-833e-ad5e12d72c52",
                             Name = "SuperAdmin",
                             NormalizedName = "SUPERADMIN"
                         },
                         new
                         {
-                            Id = "8e4162ec-1610-478e-896a-6d52d7568555",
-                            ConcurrencyStamp = "532f9fa6-aa94-46b6-8204-07c8020a769b",
+                            Id = "77da3a4d-8f94-4a8c-ab28-2e60a75bdd8c",
+                            ConcurrencyStamp = "6290c0d7-bab8-4bae-9b84-8ae48c08d2bb",
                             Name = "GuestBookUser",
                             NormalizedName = "GUESTBOOKUSER"
                         });
@@ -344,8 +348,8 @@ namespace GB.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "b9cea7cd-d72e-4ed3-b7b3-7faadd05f30b",
-                            RoleId = "02ea0dd5-7ab2-4117-8d6a-3767f2fdf8ed"
+                            UserId = "2816141a-d075-486b-b82d-7002d275a03b",
+                            RoleId = "0d45fe11-1e9a-409b-8021-4974a8b1689d"
                         });
                 });
 

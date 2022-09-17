@@ -10,9 +10,9 @@ namespace GB.Core.Interfaces.IServices
     {
         Task<List<Account>> GetAccountsAsync();
         Task<List<Account>> GetBannedAccountsAsync();
-        Task<bool> BanAccountAsync(Account account);
+        Task<bool> BanAccountAsync(int accountId);
         Task<bool> AddAccountAsync(Account account);
-        Task<bool> DeleteAccountAsync(Account account);
+        Task<bool> DeleteAccountAsync(int accountId);
         Task<bool> UpdateAccountAsync(Account account);
     }
 }

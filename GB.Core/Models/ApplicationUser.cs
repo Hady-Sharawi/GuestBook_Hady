@@ -11,6 +11,7 @@ namespace GB.Core.Models
         public DateTime DateAdded { get; set; }
         public bool IsDeleted { get; set; }
         public bool IsBlocked { get; set; }
+        public bool IsBanned { get; set; }
 
         #region TableRelations
         public Account Account { get; set; }

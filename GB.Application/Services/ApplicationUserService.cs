@@ -31,15 +31,49 @@ namespace GB.Application.Services
                 return false;
             }
         }
-
-        public async Task<bool> BlockUserAsync(int id)
+        public async Task<bool> IsBanned(int userId)
         {
             try
             {
-                var user = await _unitOfWork.ApplicationUsers.GetById(id);
-                user.IsBlocked = true;
-                _unitOfWork.ApplicationUsers.Update(user);
-                return true;
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
+                
+                if (user.IsBanned)
+                    return true;
+                else
+                    return false;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
+        }
+        public async Task<bool> IsBlocked(int userId)
+        {
+            try
+            {
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
+
+                if (user.IsBlocked)
+                    return true;
+                else
+                    return false;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
+        }
+        public async Task<bool> BanUserAsync(int userId)
+        {
+            try
+            {
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
+                user.IsBanned = true;
+                bool isBanned = await UpdateUserAsync(user);
+                if (isBanned)
+                    return true;
+                else
+                    return false;
             }
             catch (Exception e)
             {
@@ -47,14 +81,35 @@ namespace GB.Application.Services
             }
         }
 
-        public async Task<bool> DeleteUserAsync(int id)
+        public async Task<bool> BlockUserAsync(int userId)
         {
             try
             {
-                var user = await _unitOfWork.ApplicationUsers.GetById(id);
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
+                user.IsBlocked = true;
+                bool isBlocked = await UpdateUserAsync(user);
+                if (isBlocked)
+                    return true;
+                else
+                    return false;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
+        }
+
+        public async Task<bool> DeleteUserAsync(int userId)
+        {
+            try
+            {
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
                 user.IsDeleted = true;
-                _unitOfWork.ApplicationUsers.Update(user);
-                return true;
+                bool isDeleted = await UpdateUserAsync(user);
+                if (isDeleted)
+                    return true;
+                else
+                    return false;
             }
             catch (Exception e)
             {

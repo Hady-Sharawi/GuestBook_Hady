@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace GB.Application.Services
 {
-    internal class MessageService : IMessageService
+    public class MessageService : IMessageService
     {
         private readonly IUnitOfWork _unitOfWork;
         public MessageService(IUnitOfWork unitOfWork)
@@ -35,8 +35,11 @@ namespace GB.Application.Services
             {
                 var message = await _unitOfWork.Messages.GetById(id);
                 message.IsDeleted = true;
-                _unitOfWork.Messages.Update(message);
-                return true;
+                bool isDeleted = await UpdateMessageAsync(message);
+                if (isDeleted)
+                    return true;
+                else
+                    return false;
             }
             catch (Exception e)
             {
