@@ -45,16 +45,15 @@ namespace GB.WebAPI.Controllers
         {
             await _signInManager.SignOutAsync();
             if (model == null)
-                return NotFound();
+                return NotFound("Model Empty");
             var user = await _userManager.FindByNameAsync(model.UserName);
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User Not Found");
             }
-            await _signInManager.SignOutAsync();
             var appuser = await _applicationUserService.GetUserByIdAsync(user.ApplicationUserId);
             if (user == null)
-                return NotFound();
+                return NotFound("User Not Found");
             var checkPassworrd = await _userManager.CheckPasswordAsync(user, model.Password);
             if (checkPassworrd)
             {
@@ -94,7 +93,7 @@ namespace GB.WebAPI.Controllers
         {
             if (model == null)
             {
-                return NotFound();
+                return NotFound("Model Empty");
             }
             if (ModelState.IsValid)
             {
@@ -116,7 +115,7 @@ namespace GB.WebAPI.Controllers
                 await _userManager.AddToRoleAsync(userExtended, "GuestBookUser");
                 if (resultIdentity.Succeeded)
                 {
-                    return StatusCode(StatusCodes.Status200OK);
+                    return Ok("Account Created");
                 }
                 else
                 {

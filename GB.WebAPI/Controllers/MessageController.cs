@@ -42,12 +42,12 @@ namespace GB.WebAPI.Controllers
             var currentUserName = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (string.IsNullOrEmpty(currentUserName))
-                return NotFound();
+                return NotFound("User Not Found");
             var user = await _userManager.FindByNameAsync(currentUserName);
 
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User Not Found");
             }
             var messages = await _messageService.GetMessagesAsync(user.ApplicationUserId);
             List<MessageOutputVM> messageOutputList = new List<MessageOutputVM>();
@@ -70,17 +70,17 @@ namespace GB.WebAPI.Controllers
             var currentUserName = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (string.IsNullOrEmpty(currentUserName))
-                return NotFound();
+                return NotFound("User Not Found");
             var user = await _userManager.FindByNameAsync(currentUserName);
 
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User Not Found");
             }
             var message = await _messageService.GetMessageById(messageId);
             if (message == null)
             {
-                return NotFound();
+                return NotFound("Message NOT Found");
             }
 
             ApplicationUser sender = await _applicationUserService.GetUserByIdAsync(message.SenderId);
@@ -99,22 +99,22 @@ namespace GB.WebAPI.Controllers
             var currentUserName = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (string.IsNullOrEmpty(currentUserName))
-                return NotFound();
+                return NotFound("User Not Found");
             var user = await _userManager.FindByNameAsync(currentUserName);
 
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User Not Found");
             }
             var message = await _messageService.GetMessageById(messageId);
             if (user.ApplicationUserId != message.SenderId)
-                return Unauthorized();
+                return Unauthorized("Only Message Sender Can Delete message");
 
             var isDeleted = await _messageService.DeleteMessageAsync(messageId);
             if (isDeleted)
                 return Ok("Message Deleted");
             else
-                return BadRequest();
+                return BadRequest("Message NOT Deleted");
         }
         [HttpPost]
         [Route("EditMessage")]
@@ -123,24 +123,27 @@ namespace GB.WebAPI.Controllers
             var currentUserName = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (string.IsNullOrEmpty(currentUserName))
-                return NotFound();
+                return NotFound("User Not Found");
             var user = await _userManager.FindByNameAsync(currentUserName);
 
             if (user == null)
             {
-                return NotFound();
+                return NotFound("User Not Found");
             }
             var message = await _messageService.GetMessageById(model.MessageId);
 
+            if(message == null)
+                return BadRequest("Message Not Found");
+
             if (user.ApplicationUserId != message.SenderId) 
-                return Unauthorized();
+                return Unauthorized("Only Message Sender Can Edit");
 
             message.MessageString = model.Message;
             var isUpdated = await _messageService.UpdateMessageAsync(message);
             if (isUpdated)
                 return Ok("Message Updated");
             else
-                return BadRequest();
+                return BadRequest("Message NOT Updated");
         }
 
         [HttpPost]
@@ -150,15 +153,18 @@ namespace GB.WebAPI.Controllers
             var currentUserName = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (string.IsNullOrEmpty(currentUserName))
-                return NotFound();
+                return NotFound("User Not Found");
 
            
             ApplicationUser sender = await GetAppUserByUserName(currentUserName);
-            ApplicationUser reciever = await GetAppUserByUserName(messageInput.RecieverUserName); 
-
+            if (sender == null)
+            {
+                return NotFound("User Not Found");
+            }
+            ApplicationUser reciever = await GetAppUserByUserName(messageInput.RecieverUserName);
             if (reciever == null)
             {
-                return NotFound();
+                return NotFound("Message Reciever Not Found");
             }
 
             Message msg = new Message();
@@ -166,8 +172,11 @@ namespace GB.WebAPI.Controllers
             msg.MessageString = messageInput.MessageString;
             msg.SenderId = sender.Id;
             msg.RecieverId = reciever.Id;
-            var messages = await _messageService.AddMessageAsync(msg);
-            return Ok(new { messages });
+            bool isMessageSent = await _messageService.AddMessageAsync(msg);
+            if (isMessageSent)
+                return Ok("Message Sent");
+            else
+                return BadRequest("Message NOT Sent");
         }
 
         private async Task<ApplicationUser> GetAppUserByUserName(string userName)

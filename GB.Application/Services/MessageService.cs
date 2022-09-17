@@ -162,9 +162,14 @@ namespace GB.Application.Services
             try
             {
                 var message = await _unitOfWork.Messages.GetById(messageId);
-              
-                if (message.IsDeleted)
-                    return null;
+
+                if (message!= null)
+                {
+                    if (message.IsDeleted)
+                        return null;
+                    else
+                        return message;
+                }
                 else
                     return message;
             }
