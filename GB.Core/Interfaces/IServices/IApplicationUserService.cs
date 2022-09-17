@@ -9,6 +9,7 @@ namespace GB.Core.Interfaces.IServices
     public interface IApplicationUserService
     {
         Task<IEnumerable<ApplicationUser>> GetUsersAsync();
+        Task<ApplicationUser> GetUserByIdAsync(int userId);
         Task<bool> BanUserAsync(int userId);
         Task<bool> IsBlocked(int userId);
         Task<bool> IsBanned(int userId);

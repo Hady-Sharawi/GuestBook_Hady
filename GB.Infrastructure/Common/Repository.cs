@@ -23,11 +23,14 @@ namespace GB.Infrastructure.Common
         public async Task Add(T entity)
         {
             await _dbSet.AddAsync(entity);
+            await _dbContext.SaveChangesAsync();
         }
 
         public void Delete(T entity)
         {
             _dbSet.Remove(entity);
+            _dbContext.SaveChanges();
+
         }
 
         public async Task<T> Get(Expression<Func<T, bool>> predicate)

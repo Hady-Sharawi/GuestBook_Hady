@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GB.Core", "GB.Core\GB.Core.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GB.Application", "GB.Application\GB.Application.csproj", "{7B0B35E1-63CF-404B-9222-6DC487D72ACC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GB.API", "GB.API\GB.API.csproj", "{05323FE6-7172-4573-95F1-4EA914627C2C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GB.WebAPI", "GB.WebAPI\GB.WebAPI.csproj", "{4A833981-D852-4A9B-9B50-CA1220169C85}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{7B0B35E1-63CF-404B-9222-6DC487D72ACC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B0B35E1-63CF-404B-9222-6DC487D72ACC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B0B35E1-63CF-404B-9222-6DC487D72ACC}.Release|Any CPU.Build.0 = Release|Any CPU
-		{05323FE6-7172-4573-95F1-4EA914627C2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{05323FE6-7172-4573-95F1-4EA914627C2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{05323FE6-7172-4573-95F1-4EA914627C2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{05323FE6-7172-4573-95F1-4EA914627C2C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A833981-D852-4A9B-9B50-CA1220169C85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A833981-D852-4A9B-9B50-CA1220169C85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A833981-D852-4A9B-9B50-CA1220169C85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A833981-D852-4A9B-9B50-CA1220169C85}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

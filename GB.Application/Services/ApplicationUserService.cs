@@ -148,5 +148,19 @@ namespace GB.Application.Services
                 return Task.FromResult(false);
             }
         }
+
+        public async Task<ApplicationUser> GetUserByIdAsync(int userId)
+        {
+            try
+            {
+                var user = await _unitOfWork.ApplicationUsers.GetById(userId);
+                return user;
+            }
+            catch (Exception e)
+            {
+                ApplicationUser emptyUser = new ApplicationUser();
+                return emptyUser;
+            }
+        }
     }
 }
