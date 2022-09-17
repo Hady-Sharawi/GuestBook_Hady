@@ -21,10 +21,11 @@ namespace GB.WebAPI.Controllers
     {
         private readonly UserManager<ExtendedUser> _userManager;
         private readonly IMessageService _messageService;
+        private readonly IUnitOfWork _unitOfWork;
 
         private readonly IApplicationUserService _applicationUserService;
         public MessageController(
-            //IMapper mapper,
+            IUnitOfWork unitOfWork,
             IApplicationUserService applicationUserService,
                                 UserManager<ExtendedUser> userManager,
                               IMessageService messageService
@@ -33,7 +34,7 @@ namespace GB.WebAPI.Controllers
             _userManager = userManager;
             _messageService = messageService;
             _applicationUserService = applicationUserService;
-            //_mapper = mapper;
+            _unitOfWork = unitOfWork;
         }
         [HttpGet]
         [Route("GetAllMessages")]
@@ -111,6 +112,7 @@ namespace GB.WebAPI.Controllers
                 return Unauthorized("Only Message Sender Can Delete message");
 
             var isDeleted = await _messageService.DeleteMessageAsync(messageId);
+            _unitOfWork.SaveChanges();
             if (isDeleted)
                 return Ok("Message Deleted");
             else
@@ -140,6 +142,7 @@ namespace GB.WebAPI.Controllers
 
             message.MessageString = model.Message;
             var isUpdated = await _messageService.UpdateMessageAsync(message);
+            _unitOfWork.SaveChanges();
             if (isUpdated)
                 return Ok("Message Updated");
             else
@@ -173,6 +176,7 @@ namespace GB.WebAPI.Controllers
             msg.SenderId = sender.Id;
             msg.RecieverId = reciever.Id;
             bool isMessageSent = await _messageService.AddMessageAsync(msg);
+            _unitOfWork.SaveChanges();
             if (isMessageSent)
                 return Ok("Message Sent");
             else

@@ -26,13 +26,13 @@ namespace GB.Infrastructure.Common
         public async Task Add(T entity)
         {
             await _dbSet.AddAsync(entity);
-            await _dbContext.SaveChangesAsync();
+            //await _dbContext.SaveChangesAsync();
         }
 
         public void Delete(T entity)
         {
             _dbSet.Remove(entity);
-            _dbContext.SaveChanges();
+            //_dbContext.SaveChanges();
 
         }
 
@@ -88,7 +88,7 @@ namespace GB.Infrastructure.Common
         public void Update(T entity)
         {
             _dbSet.Update(entity);
-            _dbContext.SaveChanges();
+            //_dbContext.SaveChanges();
         }
     }
 }

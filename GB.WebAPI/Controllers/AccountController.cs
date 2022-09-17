@@ -18,11 +18,11 @@ namespace GB.WebAPI.Controllers
 
     public class AccountController : ControllerBase
     {
-        //private readonly IMapper _mapper;
         private readonly UserManager<ExtendedUser> _userManager;
         //private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<ExtendedUser> _signInManager;
         private readonly IApplicationUserService _applicationUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AccountController(
                               IUnitOfWork unitOfWork, UserManager<ExtendedUser> userManager,
@@ -36,6 +36,7 @@ namespace GB.WebAPI.Controllers
             _signInManager = signInManager;
             //_roleManager = roleManager;
             _applicationUserService = applicationUserService;
+            _unitOfWork = unitOfWork;
         }
 
         [HttpPost]
@@ -106,6 +107,7 @@ namespace GB.WebAPI.Controllers
                 applicationUser.DateAdded = DateTime.Now;
                 
                 await _applicationUserService.AddUserAsync(applicationUser);
+                _unitOfWork.SaveChanges();
                 var userExtended = new ExtendedUser
                 {
                     UserName = model.UserName,
