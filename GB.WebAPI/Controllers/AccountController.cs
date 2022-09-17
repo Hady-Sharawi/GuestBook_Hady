@@ -15,38 +15,43 @@ namespace GB.WebAPI.Controllers
 {
     [Route("[controller]")]
     [ApiController]
-    //[Authorize(Roles = "GuestBookUser")]
+
     public class AccountController : ControllerBase
     {
         //private readonly IMapper _mapper;
         private readonly UserManager<ExtendedUser> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
+        //private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<ExtendedUser> _signInManager;
         private readonly IApplicationUserService _applicationUserService;
-        private readonly IConfiguration _configuration;
-        private readonly IUnitOfWork _unitOfWork;
-        public AccountController(IUnitOfWork unitOfWork, UserManager<ExtendedUser> userManager,
+
+        public AccountController(
+                              IUnitOfWork unitOfWork, UserManager<ExtendedUser> userManager,
                               SignInManager<ExtendedUser> signInManager,
-                              RoleManager<IdentityRole> roleManager,
-                              IApplicationUserService applicationUserService, IConfiguration configuration)
+                              //RoleManager<IdentityRole> roleManager,
+                              IApplicationUserService applicationUserService,
+                              IConfiguration configuration)
         {
-            //_mapper = mapper;
 
             _userManager = userManager;
             _signInManager = signInManager;
-            _roleManager = roleManager;
+            //_roleManager = roleManager;
             _applicationUserService = applicationUserService;
-            _configuration = configuration;
-            _unitOfWork = unitOfWork;
         }
 
         [HttpPost]
         [Route("Login")]
+        //[Authorize(Roles = "GuestBookUser")]
         public async Task<IActionResult> Login([FromForm] LoginVM model)
         {
+            await _signInManager.SignOutAsync();
             if (model == null)
                 return NotFound();
             var user = await _userManager.FindByNameAsync(model.UserName);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            await _signInManager.SignOutAsync();
             var appuser = await _applicationUserService.GetUserByIdAsync(user.ApplicationUserId);
             if (user == null)
                 return NotFound();
@@ -56,7 +61,7 @@ namespace GB.WebAPI.Controllers
                 var roles = await _userManager.GetRolesAsync(user);
                 IdentityOptions _options = new IdentityOptions();
                 var claims = new List<Claim>{
-               new Claim(ClaimTypes.NameIdentifier,user.Id.ToString()),
+               new Claim(ClaimTypes.NameIdentifier,user.UserName.ToString()),
                new Claim("UserID",user.Id.ToString()),
                new Claim("UserName",user.UserName),
                new Claim("FullName",appuser.FullName),

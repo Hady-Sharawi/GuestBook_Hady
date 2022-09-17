@@ -4,7 +4,6 @@ using GB.Infrastructure.Configuration.ApplicationUserConfiguration;
 using GB.Infrastructure.Initializer;
 using GB.Infrastructure.Configuration.MessageConfiguration;
 using GB.Core.Models;
-using GB.Infrastructure.Configuration.AccountConfiguration;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using GB.Infrastructure.Identity;
 
@@ -19,8 +18,6 @@ namespace GB.Infrastructure
 
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public DbSet<Message> Messages { get; set; }
-        public DbSet<Account> Accounts { get; set; }
-
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -30,7 +27,6 @@ namespace GB.Infrastructure
             // for code clarity and maintainability 
             modelBuilder.ApplyConfiguration(new ApplicationUserConfiguration());
             modelBuilder.ApplyConfiguration(new MessageConfigurtaion());
-            modelBuilder.ApplyConfiguration(new AccountConfiguration());
 
             // Initialize first database seed for creating super admin user and roles
             modelBuilder.Seed();

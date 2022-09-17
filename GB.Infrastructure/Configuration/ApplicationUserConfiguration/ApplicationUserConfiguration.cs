@@ -24,11 +24,6 @@ namespace GB.Infrastructure.Configuration.ApplicationUserConfiguration
             builder.Property<bool>(x => x.IsDeleted)
                   .HasDefaultValue(false);
 
-            //Realtion with Account table
-            // each user has one account
-            builder.HasOne(x => x.Account)
-                .WithOne(x => x.ApplicationUser)
-                .HasForeignKey<Account>(x => x.ApplicationUserId);
         }
     }
 }

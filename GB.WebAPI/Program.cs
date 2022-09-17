@@ -1,3 +1,4 @@
+using AutoMapper;
 using GB.Application.Services;
 using GB.Core.Interfaces.ICommon;
 using GB.Core.Interfaces.IServices;
@@ -75,6 +76,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

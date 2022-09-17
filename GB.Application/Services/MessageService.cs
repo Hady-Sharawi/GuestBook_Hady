@@ -20,6 +20,7 @@ namespace GB.Application.Services
         {
             try
             {
+                message.IsSent = true;
                 await _unitOfWork.Messages.Add(message);
                 return true;
             }
@@ -34,12 +35,9 @@ namespace GB.Application.Services
             try
             {
                 var message = await _unitOfWork.Messages.GetById(id);
-                message.IsDeleted = true;
-                bool isDeleted = await UpdateMessageAsync(message);
-                if (isDeleted)
-                    return true;
-                else
-                    return false;
+                _unitOfWork.Messages.Delete(message);
+                return true;
+               
             }
             catch (Exception e)
             {
@@ -56,8 +54,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                IEnumerable<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
 
@@ -73,8 +70,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                Message emptyMessage = new Message();
-                return emptyMessage;
+                return null;
             }
         }
 
@@ -87,8 +83,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                IEnumerable<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
         public async Task<IEnumerable<Message>> GetMessagesPaginatedAsync(int recieverId, int skip, int take)
@@ -100,8 +95,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                IEnumerable<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
 
@@ -116,8 +110,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                List<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
 
@@ -132,8 +125,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                List<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
 
@@ -148,8 +140,7 @@ namespace GB.Application.Services
             }
             catch (Exception e)
             {
-                List<Message> emptyMessages = new List<Message>();
-                return emptyMessages;
+                return null;
             }
         }
 
@@ -163,6 +154,23 @@ namespace GB.Application.Services
             catch (Exception e)
             {
                 return Task.FromResult(false);
+            }
+        }
+
+        public async Task<Message> GetMessageById(int messageId)
+        {
+            try
+            {
+                var message = await _unitOfWork.Messages.GetById(messageId);
+              
+                if (message.IsDeleted)
+                    return null;
+                else
+                    return message;
+            }
+            catch (Exception e)
+            {
+                return null;
             }
         }
     }

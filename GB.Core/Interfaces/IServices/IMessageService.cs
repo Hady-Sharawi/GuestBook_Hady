@@ -14,6 +14,7 @@ namespace GB.Core.Interfaces.IServices
         Task<IEnumerable<Message>> GetArchivedMessagesAsync(int recieverId);
         List<Message> GetUnSeenMessages(int recieverId);
         List<Message> GetMessagesByWord(int recieverId, string word);
+        Task<Message> GetMessageById(int messageId);
         Message GetLatestMessage(int recieverId);
         Task<bool> AddMessageAsync(Message message);
         Task<bool> DeleteMessageAsync(int id);
