@@ -55,10 +55,11 @@ namespace GB.WebAPI.Controllers
             foreach (var message in messages)
             {
                 ApplicationUser sender = await _applicationUserService.GetUserByIdAsync(message.SenderId);
+                
                 MessageOutputVM messageOutputVM = new MessageOutputVM();
-
                 messageOutputVM.MessageId = message.Id;
                 messageOutputVM.Message = message.MessageString;
+                messageOutputVM.SenderUserName = GetIdentityUserById(message.SenderId).UserName;
                 messageOutputVM.SenderFullName = sender.FullName;
                 messageOutputList.Add(messageOutputVM);
             }
@@ -75,20 +76,22 @@ namespace GB.WebAPI.Controllers
             var user = await _userManager.FindByNameAsync(currentUserName);
 
             if (user == null)
-            {
                 return NotFound("User Not Found");
-            }
+
             var message = await _messageService.GetMessageById(messageId);
+
             if (message == null)
-            {
                 return NotFound("Message NOT Found");
-            }
 
             ApplicationUser sender = await _applicationUserService.GetUserByIdAsync(message.SenderId);
-            MessageOutputVM messageOutputVM = new MessageOutputVM();
+            var senderUser = GetIdentityUserById(message.SenderId);
+            if (senderUser == null)
+                return NotFound("Message Sender NOT Found");
 
+            MessageOutputVM messageOutputVM = new MessageOutputVM();
             messageOutputVM.MessageId = message.Id;
             messageOutputVM.Message = message.MessageString;
+            messageOutputVM.SenderUserName = senderUser.UserName;
             messageOutputVM.SenderFullName = sender.FullName;
 
             return Ok(new { messageOutputVM });
@@ -199,22 +202,21 @@ namespace GB.WebAPI.Controllers
                 return null;
             }
         }
-        //private async Task<ApplicationUser> GetUserNameById(int id)
-        //{
-        //    try
-        //    {
-        //        var user = await _userManager.FindByNameAsync(userName);
-        //        ApplicationUser applicationUser = await _applicationUserService.GetUserByIdAsync(id);
-        //        if (user == null)
-        //            return null;
-        //        else
-        //            return applicationUser;
-        //    }
-        //    catch (Exception)
-        //    {
-        //        return null;
-        //    }
-        //}
+        private ExtendedUser GetIdentityUserById(int id)
+        {
+            try
+            {
+                var senderUser =  _userManager.Users.FirstOrDefault(x => x.ApplicationUserId == id);
+                if (senderUser == null)
+                    return null;
+                else
+                    return senderUser;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
 
     }
 }
